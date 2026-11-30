@@ -1,3 +1,5 @@
+(import ./canvas :as canvas)
+
 (def Morph @{:draw (fn [self canvas] (print "Drawing Morph"))
              :draw-all (fn [self canvas]
                          (:draw self canvas)
@@ -25,6 +27,6 @@
 
 (def world (make-morph Morph))
 (:add-child world outer)
-(def canvas @{})
+(def canvas (canvas/init))
 
 (:draw-all world canvas)
