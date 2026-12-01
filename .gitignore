@@ -1,0 +1,26 @@
+# Build output. _build is janet-pm's default (JANET_BUILD_DIR); build is the
+# older jpm name.
+/_build/
+/build/
+
+# janet-pm virtual environment, created by `janet-pm env venv`. Holds installed
+# bundles and the git cache for dependencies.
+/venv/
+
+# Generated bundle shim. spork writes this from project.janet via
+# project-janet-shim. Worth knowing: load-project-meta reads bundle/info.jdn
+# *first* and never falls back to project.janet, and the shim is not
+# regenerated while the directory exists -- so delete bundle/ after changing
+# :dependencies, or the stale copy silently wins.
+/bundle/
+
+# spork's cache of the MSVC environment captured from vcvarsall.bat.
+/.vcvars.jdn
+
+# Stray MSVC objects in the project root. declare-executable unconditionally
+# runs (cc/search-libraries "m" "rt" "dl"); on MSVC that probe shells out to
+# cl.exe with POSIX-style flags, which leaves cl's intermediate _0000xxxx.obj
+# files behind in the working directory. Three per executable relink.
+/*.obj
+/*.exp
+/*.lib
