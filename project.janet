@@ -2,7 +2,7 @@
   :name "janet-morphic"
   :description ```A Morphic UI framework in Janet ```
   :author ```Matthew Herman ```
-  :dependencies @["jaylib"]
+  :dependencies @["spork" "jaylib"]
   :version "0.0.0")
 
 (declare-executable
